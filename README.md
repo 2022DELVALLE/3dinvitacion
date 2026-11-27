@@ -5,11 +5,14 @@ Abre **index.html** con tu navegador para ver la invitación. No necesitas insta
 ## Cómo funciona
 
 1. La caja gira durante la presentación.
-2. Pulsa **Clic aquí** para abrir la caja.
-3. Pulsa **Ver pergamino** para leer la invitación.
-4. **Volver a la caja** regresa a la presentación; **Volver a ver** reinicia la animación.
+2. Pulsa **Abrir caja**: comienza la música y se abre la caja.
+3. A los **3 segundos del clic**, se muestra automáticamente la invitación.
+4. En el celular, el pergamino ocupa toda la pantalla visible, sin desplazamiento. En PC se muestra centrado, con tamaño limitado y sin recortar su contenido.
 
-El marco de corazones y flores aparece durante toda la presentación y apertura de la caja. Al entrar al pergamino, se oculta y se conserva el diseño original de la invitación. Al volver a la caja, el marco reaparece.
+El fondo rojo con corazones blancos aparece durante la presentación y apertura de la caja. La música comienza al pulsar **Abrir caja**, y la invitación aparece automáticamente a los 3 segundos del clic. La vista final muestra únicamente el pergamino: sin botones, encabezados ni frases añadidas. La música sigue sonando y se repite al terminar. Para empezar de nuevo, recarga la página.
+
+El único botón es **Abrir caja**, pequeño, de texto blanco subrayado, sin relleno ni recuadro. Desaparece al comenzar la apertura.
+El fondo rojo se muestra en celulares y en pantallas grandes; en horizontal, sus esquinas se adaptan por separado para conservar las proporciones de los adornos.
 
 ## Dónde está cada cosa
 
@@ -17,13 +20,15 @@ El marco de corazones y flores aparece durante toda la presentación y apertura 
 index.html                         Pantalla de la caja y controles
 pergamino.html                     Contenido de la invitación
 assets/
+  audio/
+    musica-invitacion.mp4          Música que empieza al abrir la caja
   css/
     presentacion.css               Estilos de la caja, el fondo y el lector
     pergamino.css                  Diseño interior de la invitación
   js/
     invitacion.js                  Caja 3D, animación y navegación
   imagenes/
-    fondo/                         Marco de corazones y flores
+    fondo/                         Fondo rojo activo y marco anterior conservado
     caja/                          Tapa, letras MDF, lazo y rollos
     pergamino/                     34 imágenes del diseño de la invitación
     referencias/                   Pergamino original conservado como recurso
@@ -33,7 +38,8 @@ respaldos/
 
 ## Cambios habituales
 
-- **Cambiar el fondo:** sustituye `assets/imagenes/fondo/marco-corazones-flores.png` o cambia su ruta en `presentacion.css`.
+- **Cambiar el fondo:** sustituye `assets/imagenes/fondo/fondo-rojo-corazones.png` o cambia su ruta en `presentacion.css` y la precarga de `index.html`.
+- **Cambiar la música:** sustituye `assets/audio/musica-invitacion.mp4` o actualiza la ruta del elemento `audio` en `index.html`.
 - **Cambiar colores, tamaños o botones:** edita `assets/css/presentacion.css`.
 - **Cambiar los tiempos o la caja 3D:** edita las constantes y funciones de `assets/js/invitacion.js`.
 - **Cambiar la distribución del pergamino:** edita `pergamino.html` y `assets/css/pergamino.css`.
@@ -41,4 +47,4 @@ respaldos/
 
 ## Recursos
 
-Hay **40 archivos PNG**: 1 fondo, 4 piezas de la caja, 34 elementos del pergamino y 1 referencia conservada. Las imágenes antes incrustadas en el HTML ahora son archivos independientes con nombres descriptivos. La copia de seguridad se conserva únicamente en la computadora y se excluye de Git mediante `.gitignore`.
+Hay **41 archivos PNG**: 2 fondos (el activo y el anterior), 4 piezas de la caja, 34 elementos del pergamino y 1 referencia conservada. Hay también **1 archivo de audio MP4**, de aproximadamente 79 segundos. Las imágenes antes incrustadas en el HTML ahora son archivos independientes con nombres descriptivos. La copia de seguridad se conserva únicamente en la computadora y se excluye de Git mediante `.gitignore`.

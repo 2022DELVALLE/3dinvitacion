@@ -1,6 +1,7 @@
 // Tiempos de la presentación, en milisegundos.
 const TIEMPO_GIRO = 6500;
 const TIEMPO_APERTURA = 1650;
+const TIEMPO_VER_INVITACION = 3000;
 const MOVIMIENTO_REDUCIDO = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const base = document.querySelector('#base');
@@ -10,12 +11,11 @@ const scene = document.querySelector('#scene');
 const page = document.querySelector('#page');
 const rig = document.querySelector('#rig');
 const openButton = document.querySelector('#open');
-const resetButton = document.querySelector('#reset');
 const statusMessage = document.querySelector('#status');
-const viewScrollButton = document.querySelector('#view-scroll');
 const reading = document.querySelector('#reading');
-const backButton = document.querySelector('#scroll-back');
+const invitationMusic = document.querySelector('#invitation-music');
 let animationTimer;
+let invitationTimer;
 
 const IMAGENES = {
   rollos: 'assets/imagenes/caja/rollos-pergamino.png',
@@ -152,13 +152,14 @@ function enableOpening() {
 
 function startPresentation() {
   clearTimeout(animationTimer);
-  viewScrollButton.disabled = true;
+  clearTimeout(invitationTimer);
+  invitationMusic.pause();
+  invitationMusic.currentTime = 0;
   page.classList.remove('ready', 'opened');
   stage.classList.remove('open');
   openButton.disabled = true;
-  resetButton.disabled = true;
   scene.style.animation = 'none';
-  // Reiniciar la animación después de pulsar «Volver a ver».
+  // Comenzar el giro de presentación desde su primer fotograma.
   void scene.offsetWidth;
   scene.style.animation = '';
   animationTimer = setTimeout(enableOpening, MOVIMIENTO_REDUCIDO ? 50 : TIEMPO_GIRO);
@@ -166,50 +167,33 @@ function startPresentation() {
 
 function openBox() {
   if (openButton.disabled) return;
+  // El audio comienza con este clic, antes de la transición automática.
+  playInvitationMusic();
   stage.classList.add('open');
   page.classList.add('opened');
   openButton.disabled = true;
   statusMessage.textContent = 'La caja se está abriendo.';
   animationTimer = setTimeout(() => {
-    resetButton.disabled = false;
-    viewScrollButton.disabled = false;
     statusMessage.textContent = 'La caja está abierta y contiene un pergamino de marfil con lazo dorado.';
   }, MOVIMIENTO_REDUCIDO ? 50 : TIEMPO_APERTURA);
-}
-
-function resetPresentation() {
-  viewScrollButton.disabled = true;
-  stage.classList.remove('open');
-  page.classList.remove('opened');
-  resetButton.disabled = true;
-  animationTimer = setTimeout(startPresentation, MOVIMIENTO_REDUCIDO ? 50 : TIEMPO_APERTURA);
+  invitationTimer = setTimeout(showInvitation, TIEMPO_VER_INVITACION);
 }
 
 function showInvitation() {
-  if (viewScrollButton.disabled) return;
+  clearTimeout(invitationTimer);
   reading.hidden = false;
-  reading.scrollTop = 0;
   document.body.classList.add('reading-open');
   page.inert = true;
-  viewScrollButton.setAttribute('aria-expanded', 'true');
-  backButton.focus({ preventScroll: true });
+  reading.focus({ preventScroll: true });
 }
 
-function hideInvitation() {
-  reading.hidden = true;
-  document.body.classList.remove('reading-open');
-  page.inert = false;
-  viewScrollButton.setAttribute('aria-expanded', 'false');
-  viewScrollButton.focus({ preventScroll: true });
+function playInvitationMusic() {
+  invitationMusic.play().catch((error) => {
+    console.warn('No se pudo iniciar la música de la invitación.', error);
+  });
 }
 
 openButton.addEventListener('click', openBox);
-resetButton.addEventListener('click', resetPresentation);
-viewScrollButton.addEventListener('click', showInvitation);
-backButton.addEventListener('click', hideInvitation);
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !reading.hidden) hideInvitation();
-});
 
 createBox();
 createRibbonSurface(IMAGENES.rollos, 444, 58, -6, rollDepth, 44);

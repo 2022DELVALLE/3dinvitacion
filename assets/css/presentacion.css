@@ -1,6 +1,6 @@
 :root {
   color-scheme:light;
-  --bg:#e2e2e0;
+  --bg:#a51e17;
   --ink:#554442
 }
 * {
@@ -149,23 +149,32 @@ body {
   align-items:center;
   justify-content:flex-start;
   flex-direction:column;
-  gap:14px;
+  gap:6px;
   z-index:2;
   min-width:220px
 }
+.controls button {
+  appearance:none;
+  font:400 14px Georgia,serif;
+  letter-spacing:.035em;
+  background:transparent;
+  color:#fff;
+  border:0;
+  border-radius:0;
+  padding:8px 4px;
+  min-height:36px;
+  box-shadow:none;
+  text-decoration:underline;
+  text-decoration-color:#fff;
+  text-decoration-thickness:1px;
+  text-underline-offset:5px;
+  cursor:pointer;
+}
 .open-button {
-  font:400 17px Georgia,serif;
-  letter-spacing:.06em;
-  background:#fff9f5;
-  color:#69423b;
-  border:1px solid #cbb6ae;
-  border-radius:100px;
-  padding:15px 34px;
-  box-shadow:0 6px 18px #57443b13;
   cursor:pointer;
   opacity:0;
   transform:translateY(9px);
-  transition:opacity .6s,transform .6s,background .2s;
+  transition:opacity .6s,transform .6s;
   pointer-events:none
 }
 .ready .open-button {
@@ -173,34 +182,17 @@ body {
   transform:none;
   pointer-events:auto
 }
-.open-button:hover {
-  background:white;
-  box-shadow:0 8px 22px #57443b24
+.controls button:not([disabled]):hover {
+  text-decoration-thickness:2px
 }
-.open-button:focus-visible,.reset:focus-visible {
-  outline:2px solid #9c5d57;
+.open-button:focus-visible {
+  outline:2px solid #fff;
   outline-offset:5px
 }
 .opened .open-button {
   opacity:0;
   pointer-events:none;
   transform:translateY(7px)
-}
-.reset {
-  border:0;
-  background:transparent;
-  font:14px Georgia,serif;
-  color:#746a64;
-  text-decoration:underline;
-  text-underline-offset:4px;
-  cursor:pointer;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .5s
-}
-.opened .reset {
-  opacity:1;
-  pointer-events:auto
 }
 .sr {
   position:absolute;
@@ -226,7 +218,7 @@ body {
   .scene {
     animation:none
   }
-  .part,.scene,.shadow,.open-button,.reset {
+  .part,.scene,.shadow,.open-button {
     transition-duration:.01ms!important
   }
 }
@@ -263,49 +255,11 @@ body {
   opacity:.85;
   filter:blur(19px)
 }
-.controls .view-scroll {
-  display:none;
-  font:400 17px Georgia,serif;
-  letter-spacing:.055em;
-  background:linear-gradient(135deg,#fff9eb,#f0dca7 48%,#fff2cf);
-  color:#67451d;
-  border:1px solid #bda16b;
-  border-radius:100px;
-  padding:14px 30px;
-  box-shadow:0 6px 20px #57443b20;
-  cursor:pointer;
-  transition:transform .25s,box-shadow .25s;
-}
-.controls .view-scroll:hover {
-  transform:translateY(-2px);
-  box-shadow:0 8px 24px #57443b32
-}
-.controls .view-scroll:focus-visible,.scroll-back:focus-visible {
-  outline:2px solid #9c5d57;
-  outline-offset:4px
-}
 .opened .open-button {
   display:none
 }
-.opened .view-scroll:not([disabled]) {
-  display:block;
-  animation:button-reveal .65s both
-}
-.opened .reset[disabled] {
-  visibility:hidden
-}
 .controls {
   flex-shrink:0
-}
-@keyframes button-reveal {
-  from {
-    opacity:0;
-    transform:translateY(7px)
-  }
-  to {
-    opacity:1;
-    transform:none
-  }
 }
 #reading[hidden] {
   display:none
@@ -314,42 +268,20 @@ body {
   position:fixed;
   inset:0;
   z-index:100;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-  background:#e2e2e0;
-  padding:20px 14px 36px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:18px;
+  width:100%;
+  height:100dvh;
+  overflow:hidden;
+  overscroll-behavior:none;
+  background:#671a1e;
+  padding:16px;
+  display:grid;
+  place-items:center;
+  outline:none;
   animation:reading-in .4s ease both
 }
-.reading-bar {
-  width:min(100%,760px);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  color:#66554b
-}
-.scroll-back {
-  font:14px Georgia,serif;
-  border:1px solid #c8b6a6;
-  border-radius:100px;
-  background:#fffaf4;
-  color:#69423b;
-  padding:10px 17px;
-  cursor:pointer
-}
-.reading-label {
-  font-size:12px;
-  letter-spacing:.16em;
-  text-transform:uppercase
-}
 .invitation-paper {
-  width:min(100%,760px);
+  width:min(760px, calc(100vw - 32px), calc((100dvh - 32px) * 1131 / 1391));
   aspect-ratio:1131/1391;
-  flex:none;
   background:#fff;
   box-shadow:0 18px 60px #47362c33;
   outline:1px solid #bc9b634d;
@@ -362,12 +294,6 @@ body {
   display:block;
   border:0;
   background:white
-}
-.reading-footer {
-  font-size:13px;
-  color:#746a64;
-  letter-spacing:.04em;
-  margin:4px 0 0
 }
 body.reading-open {
   overflow:hidden
@@ -392,33 +318,25 @@ body.reading-open {
     opacity:1
   }
 }
-@media(max-width:550px) {
+/* En celular, la invitación ocupa toda el área visible, sin barras ni márgenes. */
+@media(max-width:767px) {
   #reading {
-    padding:12px 7px 24px;
-    gap:12px
+    padding:0
   }
-  .reading-bar {
-    padding:0 5px
-  }
-  .reading-label {
-    font-size:10px
-  }
-  .scroll-back {
-    padding:9px 13px
-  }
-  .controls {
-    gap:9px
+  .invitation-paper {
+    width:100%;
+    height:100%;
+    aspect-ratio:auto;
+    box-shadow:none;
+    outline:none
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  #reading,.invitation-paper,.opened .view-scroll:not([disabled]) {
+  #reading,.invitation-paper {
     animation:none
   }
 }
-/* El marco solo pertenece a la presentación. El lector usa su propio fondo opaco. */
-:root  {
-  --bg: #fff8f0;
-}
+/* El fondo rojo con corazones solo aparece durante la presentación de la caja. */
 html  {
   background: var(--bg);
 }
@@ -427,18 +345,22 @@ body  {
 }
 .page  {
   background-color: var(--bg);
-  background-image: url('../imagenes/fondo/marco-corazones-flores.png');
+  background-image: url('../imagenes/fondo/fondo-rojo-corazones.png');
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 body.reading-open .page  {
-  visibility: hidden;
+  display: none;
 }
-.reset  {
-  color: #69423b;
-  background: #fffaf4;
-  border: 1px solid #c8b6a6;
-  border-radius: 100px;
-  padding: 7px 16px;
+/* En horizontal, conservar la proporción de los adornos de las esquinas. */
+@media (min-aspect-ratio: 1/1) {
+  .page {
+    --decoration-size: min(27vw, 26svh);
+    background-image: none;
+    border-image-source: url('../imagenes/fondo/fondo-rojo-corazones.png');
+    border-image-slice: 400 400 520 400 fill;
+    border-image-width: var(--decoration-size) var(--decoration-size) calc(var(--decoration-size) * 1.3) var(--decoration-size);
+    border-image-repeat: stretch;
+  }
 }

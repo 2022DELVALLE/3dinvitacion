@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff8f0">
+<meta name="theme-color" content="#a51e17">
 <title>Valeria · Mis 15 años</title>
 <link rel="stylesheet" href="assets/css/presentacion.css">
-<link rel="preload" href="assets/imagenes/fondo/marco-corazones-flores.png" as="image">
+<link rel="preload" href="assets/imagenes/fondo/fondo-rojo-corazones.png" as="image">
 </head>
 <body>
 <main class="page" id="page">
@@ -24,24 +24,20 @@
 </div>
 </div>
 <div class="controls">
-<button id="open" class="open-button" disabled>Clic aquí</button>
-<button id="view-scroll" class="view-scroll" type="button" aria-controls="reading" aria-expanded="false" disabled>Ver pergamino</button>
-<button id="reset" class="reset" disabled>Volver a ver</button>
+<button id="open" class="open-button" disabled>Abrir caja</button>
 <span id="status" class="sr" aria-live="polite">
 </span>
 </div>
 </main>
-<section id="reading" role="dialog" aria-modal="true" aria-label="Pergamino de invitación" hidden>
-<div class="reading-bar">
-<button class="scroll-back" id="scroll-back" type="button">← Volver a la caja</button>
-<span class="reading-label">Mis 15 años · Valeria</span>
-</div>
+<section id="reading" role="region" aria-label="Pergamino de invitación" tabindex="-1" hidden>
 <div class="invitation-paper">
 <iframe title="Invitación original de Valeria Thais" src="pergamino.html">
 </iframe>
 </div>
-<p class="reading-footer">Con cariño, Valeria</p>
 </section>
+<audio id="invitation-music" preload="none" loop>
+<source src="assets/audio/musica-invitacion.mp4" type="audio/mp4">
+</audio>
 <script src="assets/js/invitacion.js" defer>
 </script>
 </body>

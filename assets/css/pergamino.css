@@ -2,7 +2,11 @@
   box-sizing:border-box
 }
 html {
-  color-scheme:light
+  color-scheme:light;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none
 }
 body {
   margin:0;
@@ -50,7 +54,7 @@ body {
 .elemento>img {
   width:100%;
   height:100%;
-  object-fit:fill;
+  object-fit:contain;
   display:block;
   position:absolute;
   inset:0;
@@ -168,9 +172,14 @@ body {
 }
 body {
   min-height:0;
-  overflow:hidden
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none
 }
 .invitacion {
   width:100%;
-  max-width:1131px
+  height:100%;
+  max-width:none;
+  aspect-ratio:auto
 }
