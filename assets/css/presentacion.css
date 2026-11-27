@@ -1,0 +1,444 @@
+:root {
+  color-scheme:light;
+  --bg:#e2e2e0;
+  --ink:#554442
+}
+* {
+  box-sizing:border-box
+}
+html,body {
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  font-family:Georgia,'Times New Roman',serif;
+  color:var(--ink)
+}
+body {
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  overflow-x:hidden
+}
+.page {
+  width:100%;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:20px 16px 34px;
+  gap:8px
+}
+.stage {
+  position:relative;
+  width:min(100%,780px);
+  height:clamp(280px,65svh,560px);
+  display:grid;
+  place-items:center;
+  perspective:1400px;
+  isolation:isolate
+}
+.shadow {
+  position:absolute;
+  left:50%;
+  top:66%;
+  width:65%;
+  max-width:510px;
+  height:52px;
+  border-radius:50%;
+  background:rgba(67,57,51,.24);
+  filter:blur(24px);
+  transform:translate(-50%,-50%) rotate(-12deg);
+  transition:opacity 1.4s,width 1.4s;
+  pointer-events:none
+}
+.stage.open .shadow {
+  opacity:.6;
+  width:75%
+}
+.rig,.scene,.part,.solid {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:0;
+  height:0;
+  transform-style:preserve-3d
+}
+.rig {
+  transform:scale(var(--scale,1))
+}
+.scene {
+  transform:rotateX(48deg) rotateZ(-18deg);
+  animation:spin 6.5s cubic-bezier(.22,.75,.25,1) both;
+  transition:transform 1.4s cubic-bezier(.2,.8,.2,1)
+}
+@keyframes spin {
+  0% {
+    transform:rotateX(48deg) rotateZ(-378deg)
+  }
+  100% {
+    transform:rotateX(48deg) rotateZ(-18deg)
+  }
+}
+.stage.open .scene {
+  animation:none;
+  transform:translateY(28px) rotateX(32deg) rotateZ(-12deg)
+}
+.part {
+  transition:transform 1.65s cubic-bezier(.2,.82,.2,1)
+}
+.base {
+  transform:translate3d(0,0,0)
+}
+.lid {
+  transform:translate3d(0,0,0)
+}
+.stage.open .base {
+  transform:translate3d(0,64px,0)
+}
+.stage.open .lid {
+  transform:translate3d(0,-128px,92px) rotateX(-7deg)
+}
+.face {
+  position:absolute;
+  left:0;
+  top:0;
+  display:block;
+  backface-visibility:hidden;
+  background:#fff;
+  outline:1px solid rgba(125,119,112,.12);
+  transform-origin:center;
+  pointer-events:none
+}
+.art {
+  background:#fff url('../imagenes/caja/tapa-decorada.png') center/100% 100% no-repeat;
+  outline:none
+}
+.wood {
+  position:absolute;
+  display:block;
+  pointer-events:none;
+  backface-visibility:hidden;
+  transform-origin:center;
+  object-fit:fill;
+  user-select:none
+}
+.scroll {
+  position:absolute;
+  display:block;
+  left:-237px;
+  top:-49px;
+  width:474px;
+  height:98px;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+  backface-visibility:hidden;
+  transform:translateZ(17px);
+  filter:drop-shadow(0 4px 3px rgba(112,81,35,.22));
+}
+.wood.edge {
+  filter:brightness(.35) saturate(.75)
+}
+.wood.top {
+  filter:brightness(1.04) saturate(1.03)
+}
+.controls {
+  height:88px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-direction:column;
+  gap:14px;
+  z-index:2;
+  min-width:220px
+}
+.open-button {
+  font:400 17px Georgia,serif;
+  letter-spacing:.06em;
+  background:#fff9f5;
+  color:#69423b;
+  border:1px solid #cbb6ae;
+  border-radius:100px;
+  padding:15px 34px;
+  box-shadow:0 6px 18px #57443b13;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(9px);
+  transition:opacity .6s,transform .6s,background .2s;
+  pointer-events:none
+}
+.ready .open-button {
+  opacity:1;
+  transform:none;
+  pointer-events:auto
+}
+.open-button:hover {
+  background:white;
+  box-shadow:0 8px 22px #57443b24
+}
+.open-button:focus-visible,.reset:focus-visible {
+  outline:2px solid #9c5d57;
+  outline-offset:5px
+}
+.opened .open-button {
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(7px)
+}
+.reset {
+  border:0;
+  background:transparent;
+  font:14px Georgia,serif;
+  color:#746a64;
+  text-decoration:underline;
+  text-underline-offset:4px;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .5s
+}
+.opened .reset {
+  opacity:1;
+  pointer-events:auto
+}
+.sr {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap
+}
+@media(max-width:550px) {
+  .stage {
+    height:clamp(300px,59svh,480px)
+  }
+  .page {
+    padding:10px 12px 26px
+  }
+  .shadow {
+    height:32px;
+    filter:blur(15px)
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene {
+    animation:none
+  }
+  .part,.scene,.shadow,.open-button,.reset {
+    transition-duration:.01ms!important
+  }
+}
+.scroll-surface {
+  position:absolute;
+  display:block;
+  pointer-events:none;
+  backface-visibility:hidden;
+  background-repeat:no-repeat;
+  transform-origin:center;
+}
+.insert {
+  position:absolute;
+  left:-249px;
+  top:-57px;
+  width:498px;
+  height:114px;
+  transform:translateZ(-22px);
+  background:linear-gradient(160deg,#fcfaf7,#f0ede8);
+  box-shadow:inset 0 0 12px #9f8f7e26;
+  pointer-events:none
+}
+.contact {
+  position:absolute;
+  left:-222px;
+  top:-35px;
+  width:444px;
+  height:70px;
+  transform:translateZ(-21.7px);
+  background:radial-gradient(ellipse at center,#6e502f66 0%,#6e502f35 43%,transparent 73%);
+  pointer-events:none
+}
+.stage.open .shadow {
+  opacity:.85;
+  filter:blur(19px)
+}
+.controls .view-scroll {
+  display:none;
+  font:400 17px Georgia,serif;
+  letter-spacing:.055em;
+  background:linear-gradient(135deg,#fff9eb,#f0dca7 48%,#fff2cf);
+  color:#67451d;
+  border:1px solid #bda16b;
+  border-radius:100px;
+  padding:14px 30px;
+  box-shadow:0 6px 20px #57443b20;
+  cursor:pointer;
+  transition:transform .25s,box-shadow .25s;
+}
+.controls .view-scroll:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px #57443b32
+}
+.controls .view-scroll:focus-visible,.scroll-back:focus-visible {
+  outline:2px solid #9c5d57;
+  outline-offset:4px
+}
+.opened .open-button {
+  display:none
+}
+.opened .view-scroll:not([disabled]) {
+  display:block;
+  animation:button-reveal .65s both
+}
+.opened .reset[disabled] {
+  visibility:hidden
+}
+.controls {
+  flex-shrink:0
+}
+@keyframes button-reveal {
+  from {
+    opacity:0;
+    transform:translateY(7px)
+  }
+  to {
+    opacity:1;
+    transform:none
+  }
+}
+#reading[hidden] {
+  display:none
+}
+#reading {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  background:#e2e2e0;
+  padding:20px 14px 36px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+  animation:reading-in .4s ease both
+}
+.reading-bar {
+  width:min(100%,760px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:#66554b
+}
+.scroll-back {
+  font:14px Georgia,serif;
+  border:1px solid #c8b6a6;
+  border-radius:100px;
+  background:#fffaf4;
+  color:#69423b;
+  padding:10px 17px;
+  cursor:pointer
+}
+.reading-label {
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase
+}
+.invitation-paper {
+  width:min(100%,760px);
+  aspect-ratio:1131/1391;
+  flex:none;
+  background:#fff;
+  box-shadow:0 18px 60px #47362c33;
+  outline:1px solid #bc9b634d;
+  overflow:hidden;
+  animation:unfold 1.2s cubic-bezier(.22,.8,.25,1) both
+}
+.invitation-paper iframe {
+  width:100%;
+  height:100%;
+  display:block;
+  border:0;
+  background:white
+}
+.reading-footer {
+  font-size:13px;
+  color:#746a64;
+  letter-spacing:.04em;
+  margin:4px 0 0
+}
+body.reading-open {
+  overflow:hidden
+}
+@keyframes reading-in {
+  from {
+    opacity:0
+  }
+  to {
+    opacity:1
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path:inset(48% 0 48% 0);
+    transform:scale(.94);
+    opacity:.25
+  }
+  to {
+    clip-path:inset(0);
+    transform:scale(1);
+    opacity:1
+  }
+}
+@media(max-width:550px) {
+  #reading {
+    padding:12px 7px 24px;
+    gap:12px
+  }
+  .reading-bar {
+    padding:0 5px
+  }
+  .reading-label {
+    font-size:10px
+  }
+  .scroll-back {
+    padding:9px 13px
+  }
+  .controls {
+    gap:9px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #reading,.invitation-paper,.opened .view-scroll:not([disabled]) {
+    animation:none
+  }
+}
+/* El marco solo pertenece a la presentación. El lector usa su propio fondo opaco. */
+:root  {
+  --bg: #fff8f0;
+}
+html  {
+  background: var(--bg);
+}
+body  {
+  background: transparent;
+}
+.page  {
+  background-color: var(--bg);
+  background-image: url('../imagenes/fondo/marco-corazones-flores.png');
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+body.reading-open .page  {
+  visibility: hidden;
+}
+.reset  {
+  color: #69423b;
+  background: #fffaf4;
+  border: 1px solid #c8b6a6;
+  border-radius: 100px;
+  padding: 7px 16px;
+}
